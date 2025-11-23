@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GQuishpeS6.Views.VistaEstudiante"
+             Title="VistaEstudiante">
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="20">
+        
+        <Label
+            Text="Estudiante"
+            FontSize="20"
+            HorizontalTextAlignment="Center"
+            VerticalOptions="Center"/>
+        <Grid ColumnDefinitions="*,*,*,*"
+          BackgroundColor="#2196F3"
+          Padding="5"
+          Margin="0,0,0,5">
+            <Label Text="Código" TextColor="White" FontAttributes="Bold" Grid.Column="0" HorizontalTextAlignment="Center"/>
+            <Label Text="Nombre" TextColor="White" FontAttributes="Bold" Grid.Column="1" HorizontalTextAlignment="Center"/>
+            <Label Text="Apellido" TextColor="White" FontAttributes="Bold" Grid.Column="2" HorizontalTextAlignment="Center"/>
+            <Label Text="Edad" TextColor="White" FontAttributes="Bold" Grid.Column="3" HorizontalTextAlignment="Center"/>
+        </Grid>
+
+        <!-- LISTA DE DATOS -->
+        <ListView x:Name="lvEstudiantes"
+              HasUnevenRows="True"
+              SeparatorVisibility="Default">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid ColumnDefinitions="*,*,*,*" Padding="5" >
+                            <Label Text="{Binding codigo}" Grid.Column="0" HorizontalTextAlignment="Center"/>
+                            <Label Text="{Binding nombre}" Grid.Column="1" HorizontalTextAlignment="Center"/>
+                            <Label Text="{Binding apellido}" Grid.Column="2" HorizontalTextAlignment="Center"/>
+                            <Label Text="{Binding edad}" Grid.Column="3" HorizontalTextAlignment="Center"/>
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <!--<ListView x:Name="lvEstudiantes">
+            
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <StackLayout>
+                            <Label x:Name="lblcodigo" Text="{Binding codigo}"/>
+                            <Label x:Name="lblNombre" Text="{Binding nombre}"/>
+                            <Label x:Name="lblApellido" Text="{Binding apellido}"/>
+                            <Label x:Name="lbledad" Text="{Binding edad}"/>
+                            <Label Text=""></Label>
+                        </StackLayout>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>-->
+        
+        
+    </VerticalStackLayout>
+</ContentPage>
