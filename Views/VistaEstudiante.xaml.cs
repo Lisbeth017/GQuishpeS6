@@ -6,20 +6,36 @@ namespace GQuishpeS6.Views;
 
 public partial class VistaEstudiante : ContentPage
 {
-	private const string URL = "http://192.168.100.15/moviles/westudiante.php";
-	private readonly HttpClient cliente = new HttpClient();
-	private ObservableCollection<Estudiante> _Estudiante;
+    private const string URL = "http://10.2.3.103/moviles/westudiante.php";
+    private readonly HttpClient cliente = new HttpClient();
 
-	public async void mostrar()
-	{
-		var content = await cliente.GetStringAsync(URL);//get 
-		List<Estudiante> lista = JsonConvert.DeserializeObject<List<Estudiante>>(content);
-		_Estudiante  = new ObservableCollection<Estudiante>();
-        lvEstudiantes.ItemsSource = lista;
-	}
     public VistaEstudiante()
-	{
-		InitializeComponent();
-		mostrar();
-	}
+    {
+        InitializeComponent();
+        mostrar();
+    }
+     protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        mostrar();   
+    }
+    public async void mostrar()
+    {
+        var json = await cliente.GetStringAsync(URL);
+        var lista = JsonConvert.DeserializeObject<List<Estudiante>>(json);
+        lvEstudiantes.ItemsSource = lista;
+    }
+
+    private async void btnAgregar_Clicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new VistaAgregarEstudiante());
+    }
+
+    private async void lvEstudiantes_ItemSelected(object sender, SelectedItemChangedEventArgs e)
+    {
+        if (e.SelectedItem is Estudiante est)
+        {
+            await Navigation.PushAsync(new VistaEditarEstudiante(est));
+        }
+    }
 }
